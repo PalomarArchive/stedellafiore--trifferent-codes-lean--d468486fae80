@@ -9,8 +9,10 @@ Stefano Della Fiore, Ludovico Lami and Marco Dalai** (12 December 2026).
 This repository is prepared for independent verification by the [Palomar
 Registry](https://palomar-registry.org/). It contains the substantive Lean
 proof development, not just a reference to it. The locally patched version
-has passed the Lean build and axiom audit. Independent Comparator and Palomar
-verification are not yet claimed.
+has passed the Lean build, axiom audit and independent Comparator verification.
+Palomar also completed mechanical verification of the previous submission;
+its automated review requested clarification of the licence. That clarification
+is recorded below. Registration is not yet complete.
 
 ## Mathematical statements
 
@@ -155,8 +157,12 @@ The cost and elapsed effort of the Palomar adaptation were not tracked.
 - No `sorryAx` or other additional axiom appeared in the audit. The seven
   intentional placeholders in `Challenge.lean` are excluded from the proof
   audit; `Solution.lean` does not import `Challenge.lean`.
-- Independent Comparator run: not yet confirmed for the submitted commit.
-- Palomar verification and registration: not yet claimed.
+- GitHub Actions (Lean and Comparator): passed for commit
+  `664fcae662a8f49807faa462b9c7949b7542d441` ([successful workflow run](https://github.com/stedellafiore/trifferent-codes-lean/actions/runs/50558563067)).
+- Palomar mechanical verification: passed for the same previously submitted
+  commit. Its automated review requested clarification of redistribution
+  rights. The present documentation records the authors' permission; a
+  corrected submission and registration are pending.
 - Independent human review and a complete line-by-line alignment audit of
   the preprint: not claimed.
 
@@ -165,7 +171,17 @@ CI results should refer to the final immutable commit used for submission.
 
 ## License
 
-The repository contains an Apache-2.0 license. Authorization to distribute
-the original Lean development under that license must be confirmed by the
-rights holders before public submission. The license of the preprint and
-those of external dependencies are separate.
+The Lean source code in this repository is distributed under the
+**Apache License, Version 2.0 (Apache-2.0)**; see [LICENSE](LICENSE).
+
+The four authors of the preprint (Filippo Girardi, Stefano Della Fiore,
+Ludovico Lami and Marco Dalai) have explicitly authorized the redistribution
+of the original Lean development accompanying arXiv:2612.20309v1 and its
+Palomar adaptation under Apache-2.0, as confirmed by the repository
+maintainer, Stefano Della Fiore. This authorization covers the reused Lean
+source code included in this repository, including its redistribution and
+public archival by Palomar under that licence.
+
+The preprint itself and external dependencies retain their respective
+licences. The permission recorded here concerns the Lean development and
+does not change the licence of the mathematical manuscript.

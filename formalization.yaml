@@ -1,5 +1,5 @@
-# Confirm the original Lean credits, automation details and licence authorization
-# before public submission. The project authors field credits the adaptation.
+# The project authors field credits the Palomar adaptation.
+# Redistribution permission for the original Lean development is confirmed below.
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
 project:
@@ -31,6 +31,12 @@ sources:
       Submitted 12 December 2026. Theorems 1 and 2, Sections 2 and 3.
       DOI: 10.48550/arXiv.2612.20309 (arXiv identifier).
       The source includes a Lean 4 development as ancillary material.
+      All four preprint authors have explicitly authorized redistribution
+      of that Lean development and its Palomar adaptation under Apache-2.0,
+      as confirmed by the responsible maintainer, Stefano Della Fiore.
+      This permission covers the reused Lean code in this repository and
+      its public archival by Palomar; the preprint and external dependencies
+      retain their respective licences.
 related_formalizations:
   - id: "https://arxiv.org/abs/2612.20309v1"
     relationship: adapts
@@ -96,9 +102,14 @@ review:
     selected results and seven Comparator wrappers. All depend only on
     propext, Classical.choice and Quot.sound; no sorryAx or nonstandard
     axiom appeared. The seven deliberate Challenge.lean placeholders are
-    excluded from the solution audit. Independent Comparator verification
-    of the final repository commit and Palomar registration are not yet
-    confirmed. No independent human mathematical or fidelity review is claimed.
+    excluded from the solution audit. GitHub Actions (Lean and Comparator)
+    passed at commit 664fcae662a8f49807faa462b9c7949b7542d441
+    (workflow run 50558563067). Palomar mechanical verification also passed
+    for that submission. The automated review requested clarification of
+    redistribution rights; the authors have now confirmed permission to
+    redistribute the original Lean development and its adaptation under
+    Apache-2.0. The corrected submission and registration are pending.
+    No independent human mathematical or fidelity review is claimed.
 alignment:
   namespace: Trifferent.Palomar
   statements:

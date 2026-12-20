@@ -1,15 +1,15 @@
 # Palomar submission checklist
 
-## 1. Confirm metadata and permission before publication
+## 1. Metadata and redistribution permission
 
-This is a four-author manuscript. Confirm that the manuscript and Lean source
-may be made public, that you are a responsible author or maintainer (or have
-approval), and that the proposed Apache-2.0 licence is authorized by the
-rights holders. Correct the provisional `project.authors` field to credit the
-actual human formalization authors. Preserve the four manuscript authors in
-`sources[].authors`. Add the manuscript's public URL, DOI or arXiv identifier
-if available and replace the provisional source note. Describe the AI tools
-used for the original proof and formalization and the human contributions.
+The four preprint authors have authorized redistribution of the original Lean
+development and its Palomar adaptation under Apache-2.0, as confirmed by the
+responsible maintainer. See `README.md`, `LICENSE` and `formalization.yaml`
+for the record. The preprint reference is arXiv:2612.20309v1. Preserve all
+four manuscript authors in `sources[].authors` and the distinction between
+the original formalization and the Palomar adaptation. Keep the existing
+AI disclosure and update original-formalization credits if further details
+become available.
 
 ## 2. Compile and audit locally
 
@@ -33,7 +33,7 @@ Suggested repository name: `trifferent-codes-lean`.
 Suggested description: `Lean 4 formalization of improved exponential bounds
 for trifferent codes, with an explicit gap below log2(3/2).`
 
-Create an empty public GitHub repository only after confirming permissions.
+For a new repository, create an empty public GitHub repository after confirming permissions. The existing repository is already public; for a documentation-only correction, skip initialization and commit only the changed documentation.
 Do not initialize it with another README, licence or gitignore. In the local
 project root, run:
 
@@ -67,7 +67,8 @@ git rev-parse HEAD
 Open <https://submit.palomar-registry.org/> and enter the public repository,
 full 40-character commit SHA, `comparator.json`, the root project directory
 (default), and `formalization.yaml` (default). Leave Existing Palomar ID blank
-for this new result. State your actual authorization relationship.
+for this new result, including the corrected submission requested by the
+automated review (the previous submission is not a public registration). State your actual authorization relationship.
 
 Suggested notes:
 
