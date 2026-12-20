@@ -1,12 +1,16 @@
-# The rate of trifferent codes is strictly below log₂(3/2)
+# Trifferent codes have exponential growth strictly below 3/2
 
-Lean 4 formalization accompanying the manuscript by **Filippo Girardi,
-Stefano Della Fiore, Ludovico Lami and Marco Dalai**.
+Lean 4 formalization accompanying the preprint by **Filippo Girardi,
+Stefano Della Fiore, Ludovico Lami and Marco Dalai** (12 December 2026).
+
+[arXiv:2612.20309v1](https://arxiv.org/abs/2612.20309v1) ·
+[arXiv DOI](https://doi.org/10.48550/arXiv.2612.20309)
 
 This repository is prepared for independent verification by the [Palomar
 Registry](https://palomar-registry.org/). It contains the substantive Lean
-proof development, not just a reference to it. Verification of this adapted
-version is pending; no Palomar registration is claimed.
+proof development, not just a reference to it. The locally patched version
+has passed the Lean build and axiom audit. Independent Comparator and Palomar
+verification are not yet claimed.
 
 ## Mathematical statements
 
@@ -21,7 +25,8 @@ $$R_3=\limsup_{n\to\infty}\frac{\log_2 T(n)}{n}.$$
 
 $$\limsup_{n\to\infty}T(n)^{1/n}<\frac32.$$
 
-**Theorem 2.** For every integer $n\ge 10^{12}$,
+**Theorem 2.** The preprint states the bound for all sufficiently large $n$.
+The formalization provides the explicit threshold: for every integer $n\ge 10^{12}$,
 
 $$T(n)\le \left(\frac32\right)^n\exp(-10^{-10}n).$$
 
@@ -31,7 +36,9 @@ $$R_3\le \log_2(3/2)-\frac{10^{-10}}{\ln 2}.$$
 
 The quantitative estimate also gives an upper exponential growth rate at most
 $(3/2)\exp(-10^{-10})$ (a mathematical consequence of the finite-length
-estimate, not a separately selected Lean declaration).
+estimate, not a separately selected Lean declaration). The stronger numerical
+improvement mentioned without proof in footnote 1 of the preprint is outside
+the scope of this formalization.
 
 The formal definitions `Trifferent.IsTrifferent` and `Trifferent.T` use finite
 sets of words, represented as functions into `Fin 3`. The maximum is defined
@@ -99,23 +106,66 @@ the axiom audit, and `lake comparator` with the bundled independent checkers.
 The Linux comparator script is `bash scripts/verify-comparator.sh` (requires
 bubblewrap and a compatible sandbox environment).
 
-## Source, provenance and verification
+## Bibliographic source and credits
 
-The manuscript title, authors and theorem numbering are taken from the
-supplied development's original README and `Main.lean`. The manuscript was
-not supplied with the archive; confirm the bibliographic reference and
-publication status before public submission.
+Filippo Girardi, Stefano Della Fiore, Ludovico Lami and Marco Dalai,
+*Trifferent codes have exponential growth strictly below 3/2*,
+[arXiv:2612.20309v1](https://arxiv.org/abs/2612.20309v1), 12 December 2026.
+The arXiv submission includes a Lean 4 development as ancillary material.
+This repository adapts that development for Palomar rather than presenting
+an independently discovered proof or a thin wrapper around external code.
 
-The adaptation to Palomar was carried out with ChatGPT (GPT-6.2). The original
-proof bodies were preserved, apart from the module headers and relocation of
-`IsTrifferent` and `T` to a separate module. The exact contribution of AI and
-human authors to the original mathematical and Lean work must be supplied by
-the authors. No independent human review is claimed here.
+The four names above are the authors of the mathematical preprint.
+Stefano Della Fiore is responsible for the Palomar adaptation, local
+verification and repository maintenance. The original ancillary Lean archive
+does not identify individual formalizers or their contribution breakdown;
+those credits should be confirmed by the authors. This is not a claim of
+sole authorship of the original formalization.
 
-The adapted package has passed static source checks only. Successful Lean,
-axiom and Comparator verification of this version must be established before
-submission. See `SUBMISSION.md` for the release checklist.
+## AI disclosure
 
-The proposed repository licence is Apache-2.0; the rights holders must confirm
-this before publication. This does not change the licence of dependencies or
-of the accompanying manuscript.
+The preprint's AI disclosure attributes most of the mathematical proof to
+GPT-6.3 Astra, while acknowledging the authors' contribution of underlying
+ideas and their earlier AI-assisted work on the problem. This repository
+retains that attribution; it does not credit the mathematical breakthrough
+to the Palomar adaptation.
+
+The adaptation was assisted by OpenAI ChatGPT (GPT-6.2), including migration
+to Lean's module system, extraction of the statement interface, Comparator
+wrappers, CI and documentation. During local compilation, the adaptation
+also required an explicit Mathlib import in `TestPoly.lean` and a proof
+repair in `WeightedParity.lean` for the elementary identity `chi_add` over
+`ZMod 2`. The repair uses an explicit four-case proof; no mathematical
+statement or permitted axiom was changed. Stefano Della Fiore applied the
+patches and ran the local build and axiom audit.
+
+The models, framework and allocation of work used for the original Lean
+formalization are not specified in the supplied archive and remain to be
+confirmed. The mathematical-proof model attribution above must not be read
+as a verified attribution of the original Lean code to the same model.
+The cost and elapsed effort of the Palomar adaptation were not tracked.
+
+## Verification status
+
+- Local Lean build: passed (4,933 jobs), as reported by the maintainer after
+  the two compilation fixes.
+- Local kernel axiom audit: passed for all 20 listed declarations, including
+  the two definitions and the seven selected Comparator wrappers. Each
+  depends only on `propext`, `Classical.choice` and `Quot.sound`.
+- No `sorryAx` or other additional axiom appeared in the audit. The seven
+  intentional placeholders in `Challenge.lean` are excluded from the proof
+  audit; `Solution.lean` does not import `Challenge.lean`.
+- Independent Comparator run: not yet confirmed for the submitted commit.
+- Palomar verification and registration: not yet claimed.
+- Independent human review and a complete line-by-line alignment audit of
+  the preprint: not claimed.
+
+See `SUBMISSION.md` for reproduction and release steps. The metadata and
+CI results should refer to the final immutable commit used for submission.
+
+## License
+
+The repository contains an Apache-2.0 license. Authorization to distribute
+the original Lean development under that license must be confirmed by the
+rights holders before public submission. The license of the preprint and
+those of external dependencies are separate.
