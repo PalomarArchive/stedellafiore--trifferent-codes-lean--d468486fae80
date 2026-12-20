@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Trifferent.Palomar.main",
+    "Trifferent.Palomar.T_le_explicit",
+    "Trifferent.Palomar.rate_le",
+    "Trifferent.Palomar.card_lt",
+    "Trifferent.Palomar.card_lt_explicit",
+    "Trifferent.Palomar.T_lt",
+    "Trifferent.Palomar.logb_T_le"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

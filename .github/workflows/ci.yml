@@ -1,0 +1,31 @@
+name: Lean and Comparator
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 scripts/check_sources.py
+      - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
+        with:
+          build: true
+      - name: Axiom audit
+        run: |
+          set -o pipefail
+          lake env lean CheckAxioms.lean | tee /tmp/trifferent-axioms.txt
+          python3 scripts/check_axiom_output.py /tmp/trifferent-axioms.txt
+      - name: Install Comparator sandbox
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Verify the registered statements
+        run: bash scripts/verify-comparator.sh

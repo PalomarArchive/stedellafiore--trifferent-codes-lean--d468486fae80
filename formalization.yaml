@@ -1,0 +1,108 @@
+# Confirm formalization authorship, coauthor permission, AI provenance and
+# repository licence before publishing. Replace the source note with a stable
+# manuscript identifier if one is available.
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "The rate of trifferent codes is strictly below log2(3/2)"
+  description: >-
+    Let T(n) be the maximum size of a trifferent code in the ternary Hamming
+    space of length n: any three pairwise distinct words differ pairwise in
+    some common coordinate. This development proves limsup T(n)^(1/n) < 3/2
+    and, for all n >= 10^12, T(n) <= (3/2)^n exp(-10^(-10) n).
+    It also bounds the asymptotic binary logarithmic rate by
+    log_2(3/2) - 10^(-10)/ln(2). The explicit finite-code versions and the
+    finite-length logarithmic bound are included. The proof library is
+    the substantive development, not a wrapper around an external project.
+  authors: [Stefano Della Fiore]
+  responsible_maintainers: [Stefano Della Fiore]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO, cs.IT]
+  msc2020: ["05D05", "94B65", "94A24"]
+sources:
+  - title: "The rate of trifferent codes is strictly below log2(3/2)"
+    authors: [Filippo Girardi, Stefano Della Fiore, Ludovico Lami, Marco Dalai]
+    type: preprint
+    relationship: formalizes
+    note: >-
+      Theorems 1 and 2, Sections 2 and 3, as identified in Main.lean and
+      the original README. The supplied archive does not contain the
+      manuscript or its publication identifier. Confirm the final citation.
+status:
+  scope: >-
+    Seven statements are selected: the two headline theorems, the asymptotic
+    rate bound, two finite-code estimates, a finite-length bound on T(n)
+    and a finite-length logarithmic rate estimate. The original source also
+    contains the supporting combinatorial, Fourier and analytic proof lemmas.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6.2"]
+      framework: ChatGPT
+      tool_setup: >-
+        Adaptation of the supplied Lean proof development to Palomar:
+        migration to modules, relocation of the two statement definitions,
+        verbatim extraction of theorem signatures, proof wrappers, static
+        checks, GitHub Actions and documentation. No original proof bodies
+        were rewritten during this adaptation.
+  notes: >-
+    The models, tools and extent of AI assistance in the original Lean
+    development and the mathematical manuscript are not established by the
+    supplied archive. The precise formalization authorship and contribution
+    breakdown must be confirmed by the authors. The project authors field
+    provisionally names the person requesting and maintaining this adaptation;
+    it is not a claim that the other manuscript authors did not contribute to
+    the formalization. Costs were not tracked during this adaptation.
+fidelity:
+  divergences: >-
+    No theorem hypotheses or conclusions were changed during the adaptation.
+    Trifferent codes are represented by Finsets of functions into Fin 3;
+    T(n) is defined by a supremum over all trifferent subsets of the finite
+    word space. The source uses limsup rather than asserting the existence
+    of a limit. The logarithmic gap is 10^(-10)/ln(2), not 10^(-10) bits.
+    The original proof bodies were preserved. The manuscript was not supplied
+    for independent line-by-line alignment with the informal results.
+review:
+  status: unchecked
+  notes: >-
+    Static source checks were performed on the adapted project. The adapted
+    project has not been compiled or run through Comparator in the preparation
+    environment. The axiom and sorry counts above are source-level expectations,
+    not verified kernel results. Run the provided CI and update this metadata
+    truthfully before submission. No independent human review is claimed.
+alignment:
+  namespace: Trifferent.Palomar
+  statements:
+    - source: "Theorem 1 (exponential growth)"
+      lean: Trifferent.Palomar.main
+      module: Solution
+      status: "proof supplied; adapted build unverified"
+    - source: "Theorem 2 (explicit estimate)"
+      lean: Trifferent.Palomar.T_le_explicit
+      module: Solution
+      status: "proof supplied; adapted build unverified"
+    - source: "Theorem 2 (asymptotic rate)"
+      lean: Trifferent.Palomar.rate_le
+      module: Solution
+      status: "proof supplied; adapted build unverified"
+    - source: "Section 2 (finite-code estimate)"
+      lean: Trifferent.Palomar.card_lt
+      module: Solution
+      status: "proof supplied; adapted build unverified"
+    - source: "Theorem 2 (finite-code estimate)"
+      lean: Trifferent.Palomar.card_lt_explicit
+      module: Solution
+      status: "proof supplied; adapted build unverified"
+    - source: "Section 2 (finite-length maximum)"
+      lean: Trifferent.Palomar.T_lt
+      module: Solution
+      status: "proof supplied; adapted build unverified"
+    - source: "Theorem 2 (finite-length rate)"
+      lean: Trifferent.Palomar.logb_T_le
+      module: Solution
+      status: "proof supplied; adapted build unverified"
+acknowledgements: "Lean, Mathlib and OpenAI ChatGPT (Palomar adaptation)."

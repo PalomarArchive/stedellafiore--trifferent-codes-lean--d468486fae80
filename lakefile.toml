@@ -1,0 +1,18 @@
+name = "TrifferentCodes"
+defaultTargets = ["TrifferentCodes", "Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "6b0789bdeca4439e9192d3df66ab39fc02d7494d"
+
+[[lean_lib]]
+name = "TrifferentCodes"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

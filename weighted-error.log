@@ -1,0 +1,94 @@
+⚠ [4803/4810] Replayed TrifferentCodes.Basic
+warning: TrifferentCodes/Basic.lean:68:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: TrifferentCodes/Basic.lean:271:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [4805/4810] Replayed TrifferentCodes.Binary
+warning: TrifferentCodes/Binary.lean:110:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: TrifferentCodes/Binary.lean:139:13: This simp argument is unused:
+  Pi.add_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [emb_apply] at key
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [4807/4810] Replayed TrifferentCodes.WeightedPairs
+warning: TrifferentCodes/WeightedPairs.lean:152:8: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: TrifferentCodes/WeightedPairs.lean:196:67: Variable name `ht0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: TrifferentCodes/WeightedPairs.lean:261:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: TrifferentCodes/WeightedPairs.lean:313:69: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: TrifferentCodes/WeightedPairs.lean:339:40: This simp argument is unused:
+  Fin.sum_univ_three
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [wtR]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✖ [4809/4810] Building TrifferentCodes.WeightedParity (1.7s)
+trace: .> LEAN_PATH=/Users/stefanodellafiore/Downloads/TrifferentCodes_Palomar/.lake/packages/Cli/.lake/build/lib/lean:/Users/stefanodellafiore/Downloads/TrifferentCodes_Palomar/.lake/packages/batteries/.lake/build/lib/lean:/Users/stefanodellafiore/Downloads/TrifferentCodes_Palomar/.lake/packages/Qq/.lake/build/lib/lean:/Users/stefanodellafiore/Downloads/TrifferentCodes_Palomar/.lake/packages/aesop/.lake/build/lib/lean:/Users/stefanodellafiore/Downloads/TrifferentCodes_Palomar/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/stefanodellafiore/Downloads/TrifferentCodes_Palomar/.lake/packages/importGraph/.lake/build/lib/lean:/Users/stefanodellafiore/Downloads/TrifferentCodes_Palomar/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/stefanodellafiore/Downloads/TrifferentCodes_Palomar/.lake/packages/plausible/.lake/build/lib/lean:/Users/stefanodellafiore/Downloads/TrifferentCodes_Palomar/.lake/packages/mathlib/.lake/build/lib/lean:/Users/stefanodellafiore/Downloads/TrifferentCodes_Palomar/.lake/build/lib/lean /Users/stefanodellafiore/.elan/toolchains/leanprover--lean4---v4.37.0-rc2/bin/lean /Users/stefanodellafiore/Downloads/TrifferentCodes_Palomar/TrifferentCodes/WeightedParity.lean -o /Users/stefanodellafiore/Downloads/TrifferentCodes_Palomar/.lake/build/lib/lean/TrifferentCodes/WeightedParity.olean -i /Users/stefanodellafiore/Downloads/TrifferentCodes_Palomar/.lake/build/lib/lean/TrifferentCodes/WeightedParity.ilean -c /Users/stefanodellafiore/Downloads/TrifferentCodes_Palomar/.lake/build/ir/TrifferentCodes/WeightedParity.c --setup /Users/stefanodellafiore/Downloads/TrifferentCodes_Palomar/.lake/build/ir/TrifferentCodes/WeightedParity.setup.json --json
+error: TrifferentCodes/WeightedParity.lean:36:52: Tactic `rfl` failed: The left-hand side
+  if 1 + 1 = 0 then 1 else -1
+is not definitionally equal to the right-hand side
+  if 1 = 0 then if 1 = 0 then 1 else -1 else -if 1 = 0 then 1 else -1
+
+case «1».«1»
+h : 1 + 1 = 0
+⊢ (if 1 + 1 = 0 then 1 else -1) = if 1 = 0 then if 1 = 0 then 1 else -1 else -if 1 = 0 then 1 else -1
+warning: TrifferentCodes/WeightedParity.lean:36:45: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [chi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: TrifferentCodes/WeightedParity.lean:56:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: TrifferentCodes/WeightedParity.lean:327:5: Variable name `hf` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hf
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Some required targets logged failures:
+- TrifferentCodes.WeightedParity
+error: build failed
